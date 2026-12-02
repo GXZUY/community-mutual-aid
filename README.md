@@ -41,12 +41,19 @@ src/main/webapp/
 2. 执行建库脚本：
    ```bash
    mysql -uroot -p < sql/schema.sql
+   mysql -uroot -p < sql/seed-demo.sql
    ```
-3. IDEA 打开本目录，配置 Tomcat 9：
+   `seed-demo.sql` 会创建 3 个演示账号，密码均为 `123456`：
+   `admin`（管理员）、`zhangsan`（需求方）、`lisi`（需求方 + 志愿者）。
+3. 复制数据库配置并填写本机密码（`db.properties` 已被 `.gitignore` 忽略，不会提交）：
+   ```bash
+   copy src\main\resources\db.properties.example src\main\resources\db.properties
+   ```
+4. IDEA 打开本目录，配置 Tomcat 9：
    - Deployment: `community-aid:war exploded`
    - Application context: `/community-aid`
    - 端口：8082（8080 被 CRM 占用、8081 被演示中心占用）
-4. 启动后访问 `http://localhost:8082/community-aid/`。
+5. 启动后访问 `http://localhost:8082/community-aid/`，用演示账号登录。
 
 ## 文档
 
