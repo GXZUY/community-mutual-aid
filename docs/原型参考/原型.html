@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>社区多元互助与志愿服务匹配平台 · 原型</title>
+<link rel="stylesheet" href="_prototype.css">
+</head>
+<body>
+
+<!-- ============ 01 游客首页 ============ -->
+<section class="screen" id="home">
+  <header class="topbar">
+    <div class="brand"><span class="mark">邻</span>邻里互助 · 社区服务平台</div>
+    <nav class="nav"><a class="on" href="#home">首页</a><a href="#hall">任务大厅</a><a href="#detail">需求详情</a><a href="#volunteer">志愿者工作台</a></nav>
+    <div class="userchip"><span class="badge gray">游客</span><a class="btn soft" href="#auth">登录 / 注册</a></div>
+  </header>
+  <div class="wrap">
+    <div class="hero">
+      <span class="badge amber">社区多元互助 · 志愿服务匹配</span>
+      <h1 class="h1" style="margin-top:14px">让每一份善意，<br>找到最需要它的人</h1>
+      <p>紧急助老助残走官方派单，日常技能互换与跑腿代办进任务大厅。需求方与志愿者自由切换，服务时长沉淀为社区积分。</p>
+      <div class="toolbar" style="margin-top:20px">
+        <a class="btn warn" href="#publish">发布互助需求</a>
+        <a class="btn" style="background:rgba(255,255,255,.18)" href="#hall">进入任务大厅</a>
+      </div>
+    </div>
+
+    <div class="grid g4" style="margin-top:18px">
+      <div class="card pad"><div class="stat"><span class="num">2,846</span><span class="lab">注册居民</span></div></div>
+      <div class="card pad"><div class="stat"><span class="num">632</span><span class="lab">认证志愿者</span></div></div>
+      <div class="card pad"><div class="stat"><span class="num">1,927</span><span class="lab">完成互助</span></div></div>
+      <div class="card pad"><div class="stat"><span class="num">48,600</span><span class="lab">累计积分</span></div></div>
+    </div>
+
+    <div class="grid g3" style="margin-top:18px">
+      <div class="card pad">
+        <div class="badge red">紧急优先</div>
+        <h3 class="h3" style="margin:10px 0 6px">助老助残 · 官方派单</h3>
+        <p class="muted" style="margin:0">社区工作人员审核后定向指派认证志愿者，保障兜底服务。</p>
+      </div>
+      <div class="card pad">
+        <div class="badge">任务大厅</div>
+        <h3 class="h3" style="margin:10px 0 6px">技能互换 · 自由抢单</h3>
+        <p class="muted" style="margin:0">IT 维修、课业辅导、家电清洁等，按技能与区域自由抢单。</p>
+      </div>
+      <div class="card pad">
+        <div class="badge blue">时间银行</div>
+        <h3 class="h3" style="margin:10px 0 6px">跑腿代办 · 积分兑换</h3>
+        <p class="muted" style="margin:0">服务时长累积积分，可兑换他人服务或社区权益。</p>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card pad">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h2 class="h2">热门互助任务</h2><a class="tiny" href="#hall" style="color:var(--primary);font-weight:700">查看全部 →</a>
+        </div>
+        <table style="margin-top:10px">
+          <tr><th>任务</th><th>类型</th><th>积分</th><th>状态</th></tr>
+          <tr><td>周末陪伴独居老人聊天</td><td>助老</td><td>50</td><td><span class="badge red">官方派单</span></td></tr>
+          <tr><td>笔记本电脑清灰与系统重装</td><td>IT 维修</td><td>30</td><td><span class="badge">大厅抢单</span></td></tr>
+          <tr><td>代取社区快递并送上门</td><td>跑腿</td><td>10</td><td><span class="badge">大厅抢单</span></td></tr>
+          <tr><td>小学六年级数学辅导</td><td>课业辅导</td><td>40</td><td><span class="badge">大厅抢单</span></td></tr>
+        </table>
+      </div>
+      <div class="card pad">
+        <h2 class="h2">平台如何运转</h2>
+        <div class="checklist" style="margin-top:12px">
+          <div class="check"><div class="dot">1</div><div><b>发布需求</b><div class="muted tiny">选择业务类型与紧急程度，系统自动判定分流通道。</div></div></div>
+          <div class="check"><div class="dot">2</div><div><b>审核 / 分流</b><div class="muted tiny">紧急需求官方派单；普通需求进入任务大厅。</div></div></div>
+          <div class="check"><div class="dot">3</div><div><b>服务与评价</b><div class="muted tiny">志愿者接单、填写服务记录，双方互评后积分入账。</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="footer">邻里互助 · 社区多元互助与志愿服务匹配平台 ｜ 原型演示 · 2026</footer>
+</section>
+
+<!-- ============ 02 登录 / 注册 ============ -->
+<section class="screen" id="auth">
+  <header class="topbar">
+    <div class="brand"><span class="mark">邻</span>邻里互助 · 社区服务平台</div>
+    <nav class="nav"><a href="#home">首页</a><a href="#hall">任务大厅</a><a href="#volunteer">志愿者工作台</a></nav>
+    <div class="userchip"><span class="badge gray">游客</span></div>
+  </header>
+  <div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch;max-width:1120px">
+    <div style="background:linear-gradient(150deg,#0f766e,#14b8a6);border-radius:20px;padding:38px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-height:560px">
+      <div>
+        <div class="badge amber">社区互助 · 多态服务</div>
+        <h1 class="h1" style="color:#fff;margin-top:18px">同一账号，<br>既是需求方，也是志愿者</h1>
+        <p style="color:#d7f5ef;max-width:380px">注册即获得需求方身份；完成实名与技能认证后，可一键切换志愿者工作台。积分账户统一归属，不因身份切换而分离。</p>
+      </div>
+      <div class="checklist" style="color:#e7fffa">
+        <div class="check" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2)"><div class="dot" style="background:#fff;color:#0f766e">✓</div><div>紧急需求官方派单，保障兜底服务</div></div>
+        <div class="check" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2)"><div class="dot" style="background:#fff;color:#0f766e">✓</div><div>普通需求任务大厅抢单，释放社区互助潜能</div></div>
+      </div>
+    </div>
+    <div class="card pad" style="padding:32px">
+      <div class="tabs"><a class="on" href="#auth">登录</a><a href="#auth">注册</a><a href="#admin-dash">管理端</a></div>
+      <div class="role-note" style="margin-bottom:16px">当前身份入口：<b>居民 / 志愿者</b>。社区工作人员与管理员请走管理端登录。</div>
+      <div class="form-row" style="grid-template-columns:1fr">
+        <div><label class="label">登录账号</label><input class="input" value="zhangsan" placeholder="手机号 / 用户名"></div>
+        <div><label class="label">登录密码</label><input class="input" type="password" value="123456"></div>
+        <div><label class="label">验证码</label><div class="toolbar"><input class="input" placeholder="输入验证码" style="flex:1"><span class="badge">6 8 2 4</span></div></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <label class="tiny muted"><input type="checkbox"> 记住我</label><a class="tiny" href="#auth" style="color:var(--primary)">忘记密码？</a>
+      </div>
+      <a class="btn" style="width:100%" href="#profile">登录</a>
+      <p class="tiny muted" style="text-align:center;margin:14px 0 0">还没有账号？<a href="#auth" style="color:var(--primary);font-weight:700">立即注册，成为需求方</a></p>
+      <div class="card pad" style="margin-top:20px;background:#f8fbfa;box-shadow:none">
+        <div class="tiny muted">演示账号</div>
+        <div class="kv" style="margin-top:8px"><dt>居民</dt><dd>admin / 123456</dd><dt>志愿者</dt><dd>student / 123456</dd></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 任务大厅 ============ -->
+<section class="screen" id="hall">
+  <header class="topbar">
+    <div class="brand"><span class="mark">邻</span>邻里互助 · 社区服务平台</div>
+    <nav class="nav"><a href="#home">首页</a><a class="on" href="#hall">任务大厅</a><a href="#detail">需求详情</a><a href="#profile">个人中心</a></nav>
+    <div class="userchip"><span class="badge">需求方</span><div class="avatar">张</div><span>张三</span></div>
+  </header>
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px">
+      <div><div class="crumb">首页 / 任务大厅</div><h1 class="h1">任务大厅</h1><p class="muted" style="margin:6px 0 0">普通互助需求经审核后进入大厅，志愿者按技能、区域与紧急程度自由抢单。</p></div>
+      <a class="btn soft" href="#publish">发布我的需求</a>
+    </div>
+    <div class="card pad" style="margin-bottom:16px">
+      <div class="toolbar">
+        <select style="width:150px"><option>全部技能</option><option>IT 维修</option><option>课业辅导</option><option>跑腿代办</option></select>
+        <select style="width:150px"><option>全部区域</option><option>阳光社区</option><option>和平社区</option><option>滨江社区</option></select>
+        <select style="width:150px"><option>紧急程度</option><option>普通</option><option>紧急</option></select>
+        <input class="input" placeholder="搜索任务标题 / 描述" style="flex:1;min-width:220px">
+        <button class="btn">筛选</button>
+      </div>
+    </div>
+    <div class="grid g3">
+      <div class="card pad">
+        <div style="display:flex;justify-content:space-between"><span class="badge">IT 维修</span><span class="badge amber">30 积分</span></div>
+        <h3 class="h3" style="margin:12px 0 6px">笔记本电脑清灰与系统重装</h3>
+        <p class="muted tiny" style="margin:0 0 12px">阳光社区 · 3 号楼 502 ｜ 周末下午可上门，需自带工具。</p>
+        <div class="dotline"><span>⏱ 2 小时内</span><span>👤 需求方：李阿姨</span></div>
+        <a class="btn sm" style="width:100%;margin-top:14px" href="#detail">查看详情并抢单</a>
+      </div>
+      <div class="card pad">
+        <div style="display:flex;justify-content:space-between"><span class="badge">课业辅导</span><span class="badge amber">40 积分</span></div>
+        <h3 class="h3" style="margin:12px 0 6px">小学六年级数学辅导</h3>
+        <p class="muted tiny" style="margin:0 0 12px">和平社区 · 每周六上午 2 小时，持续 4 周。</p>
+        <div class="dotline"><span>⏱ 4 周</span><span>👤 需求方：王先生</span></div>
+        <a class="btn sm" style="width:100%;margin-top:14px" href="#detail">查看详情并抢单</a>
+      </div>
+      <div class="card pad">
+        <div style="display:flex;justify-content:space-between"><span class="badge">跑腿代办</span><span class="badge amber">10 积分</span></div>
+        <h3 class="h3" style="margin:12px 0 6px">代取社区快递并送上门</h3>
+        <p class="muted tiny" style="margin:0 0 12px">滨江社区 · 菜鸟驿站到 8 号楼，轻件。</p>
+        <div class="dotline"><span>⏱ 今天 18:00 前</span><span>👤 需求方：陈奶奶</span></div>
+        <a class="btn sm" style="width:100%;margin-top:14px" href="#detail">查看详情并抢单</a>
+      </div>
+      <div class="card pad">
+        <div style="display:flex;justify-content:space-between"><span class="badge blue">技能互换</span><span class="badge amber">25 积分</span></div>
+        <h3 class="h3" style="margin:12px 0 6px">帮忙安装并调试家用路由器</h3>
+        <p class="muted tiny" style="margin:0 0 12px">阳光社区 · 宽带频繁掉线，需要重置与测速。</p>
+        <div class="dotline"><span>⏱ 今晚</span><span>👤 需求方：周先生</span></div>
+        <a class="btn sm" style="width:100%;margin-top:14px" href="#detail">查看详情并抢单</a>
+      </div>
+      <div class="card pad">
+        <div style="display:flex;justify-content:space-between"><span class="badge">跑腿代办</span><span class="badge amber">15 积分</span></div>
+        <h3 class="h3" style="margin:12px 0 6px">陪同去社区医院取药</h3>
+        <p class="muted tiny" style="margin:0 0 12px">和平社区 · 老人行动不便，需陪同往返。</p>
+        <div class="dotline"><span>⏱ 明天上午</span><span>👤 需求方：张爷爷</span></div>
+        <a class="btn sm" style="width:100%;margin-top:14px" href="#detail">查看详情并抢单</a>
+      </div>
+      <div class="card pad">
+        <div style="display:flex;justify-content:space-between"><span class="badge">家电清洁</span><span class="badge amber">35 积分</span></div>
+        <h3 class="h3" style="margin:12px 0 6px">空调滤网清洗</h3>
+        <p class="muted tiny" style="margin:0 0 12px">滨江社区 · 两台挂机，需要梯子。</p>
+        <div class="dotline"><span>⏱ 本周内</span><span>👤 需求方：赵女士</span></div>
+        <a class="btn sm" style="width:100%;margin-top:14px" href="#detail">查看详情并抢单</a>
+      </div>
+    </div>
+    <div class="toolbar" style="justify-content:center;margin-top:20px">
+      <button class="btn ghost sm">上一页</button><span class="badge">1 / 8</span><button class="btn ghost sm">下一页</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 需求详情 ============ -->
+<section class="screen" id="detail">
+  <header class="topbar">
+    <div class="brand"><span class="mark">邻</span>邻里互助 · 社区服务平台</div>
+    <nav class="nav"><a href="#home">首页</a><a class="on" href="#hall">任务大厅</a><a href="#profile">个人中心</a><a href="#volunteer">志愿者工作台</a></nav>
+    <div class="userchip"><span class="badge">志愿者</span><div class="avatar">李</div><span>李四</span></div>
+  </header>
+  <div class="wrap" style="display:grid;grid-template-columns:1fr 340px;gap:20px">
+    <div>
+      <div class="crumb">任务大厅 / IT 维修 / 需求详情</div>
+      <div class="card pad">
+        <div class="toolbar" style="margin-bottom:10px"><span class="badge">IT 维修</span><span class="badge amber">普通 · 任务大厅</span><span class="badge gray">待接单</span></div>
+        <h1 class="h1">笔记本电脑清灰与系统重装</h1>
+        <p class="muted" style="margin:8px 0 18px">阳光社区 · 3 号楼 502 ｜ 发布 2026-11-28 09:20</p>
+        <div class="card pad" style="background:#f8fbfa;box-shadow:none;margin-bottom:18px">
+          <h3 class="h3">需求描述</h3>
+          <p class="muted" style="margin:8px 0 0">笔记本使用 4 年，风扇噪音大、开机慢。希望帮忙清灰、重装 Windows 11 并保留 D 盘资料。可提供螺丝刀与硅脂，周末下午方便上门。</p>
+        </div>
+        <div class="grid g3">
+          <div><div class="tiny muted">服务区域</div><b>阳光社区</b></div>
+          <div><div class="tiny muted">期望时间</div><b>周六 14:00–17:00</b></div>
+          <div><div class="tiny muted">积分奖励</div><b style="color:var(--primary-dark)">30 积分</b></div>
+        </div>
+        <h3 class="h3" style="margin:22px 0 10px">工单进度</h3>
+        <ul class="timeline">
+          <li><b>需求已提交</b><div class="tiny muted">2026-11-28 09:20 · 系统自动判定为普通技能互换</div></li>
+          <li><b>社区审核通过</b><div class="tiny muted">2026-11-28 10:05 · 工作人员：王芳</div></li>
+          <li><b>已进入任务大厅</b><div class="tiny muted">2026-11-28 10:06 · 等待志愿者抢单，超时 24h 自动回退</div></li>
+        </ul>
+      </div>
+    </div>
+    <aside>
+      <div class="card pad">
+        <div class="tiny muted">需求方</div>
+        <div style="display:flex;align-items:center;gap:10px;margin:10px 0 14px"><div class="avatar" style="width:42px;height:42px">李</div><div><b>李阿姨</b><div class="tiny muted">阳光社区 · 信用分 96</div></div></div>
+        <a class="btn" style="width:100%" href="#volunteer">立即抢单</a>
+        <a class="btn ghost" style="width:100%;margin-top:10px" href="#hall">返回大厅</a>
+        <p class="tiny muted" style="margin:14px 0 0">抢单后工单将锁定 30 分钟；请确认可服务时间后再操作。</p>
+      </div>
+      <div class="card pad" style="margin-top:16px">
+        <h3 class="h3">安全提示</h3>
+        <div class="checklist" style="margin-top:10px">
+          <div class="check"><div class="dot">✓</div><div class="tiny">首次上门建议在社区公共区域见面</div></div>
+          <div class="check"><div class="dot">✓</div><div class="tiny">请勿提前收取任何费用</div></div>
+          <div class="check"><div class="dot">✓</div><div class="tiny">服务完成后由需求方确认并评价</div></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ 05 发布需求 ============ -->
+<section class="screen" id="publish">
+  <header class="topbar">
+    <div class="brand"><span class="mark">邻</span>邻里互助 · 社区服务平台</div>
+    <nav class="nav"><a href="#home">首页</a><a href="#hall">任务大厅</a><a class="on" href="#publish">发布需求</a><a href="#profile">个人中心</a></nav>
+    <div class="userchip"><span class="badge">需求方</span><div class="avatar">张</div><span>张三</span></div>
+  </header>
+  <div class="wrap" style="display:grid;grid-template-columns:1fr 360px;gap:20px">
+    <div class="card pad">
+      <div class="crumb">个人中心 / 发布需求</div>
+      <h1 class="h1" style="margin-bottom:6px">发布互助需求</h1>
+      <p class="muted" style="margin:0 0 20px">提交后由社区工作人员审核；系统会根据业务类型与紧急程度自动分流。</p>
+      <div class="form-row">
+        <div><label class="label">需求类型 *</label><select><option>技能互换（IT 维修）</option><option>课业辅导</option><option>跑腿代办</option><option>助老助残 / 紧急救助</option></select></div>
+        <div><label class="label">紧急程度 *</label><select><option>普通</option><option>紧急</option></select></div>
+      </div>
+      <div class="form-row" style="grid-template-columns:1fr">
+        <div><label class="label">需求标题 *</label><input class="input" placeholder="例如：帮忙安装并调试家用路由器"></div>
+        <div><label class="label">需求描述 *</label><textarea rows="4" placeholder="请说明具体情况、期望时间、可提供的工具等"></textarea></div>
+      </div>
+      <div class="form-row">
+        <div><label class="label">服务地址 *</label><input class="input" placeholder="社区 / 楼栋 / 门牌"></div>
+        <div><label class="label">期望服务时间</label><input class="input" placeholder="例如：本周六 14:00–17:00"></div>
+      </div>
+      <div class="form-row">
+        <div><label class="label">积分奖励 *</label><input class="input" value="30"></div>
+        <div><label class="label">联系电话</label><input class="input" value="138****1024"></div>
+      </div>
+      <div class="role-note" style="margin-bottom:16px">紧急助老助残需求将进入官方派单通道；其他需求审核后进入任务大厅。</div>
+      <div class="toolbar"><button class="btn">提交审核</button><button class="btn ghost">保存草稿</button></div>
+    </div>
+    <aside>
+      <div class="card pad">
+        <h3 class="h3">系统如何分流</h3>
+        <div class="checklist" style="margin-top:12px">
+          <div class="check"><div class="dot" style="background:var(--danger-soft);color:var(--danger)">急</div><div><b>紧急 · 官方派单</b><div class="tiny muted">助老助残 / 紧急救助 → 工作人员审核后定向指派认证志愿者。</div></div></div>
+          <div class="check"><div class="dot">普</div><div><b>普通 · 任务大厅</b><div class="tiny muted">技能互换 / 跑腿代办 → 审核通过后进入大厅，志愿者自由抢单。</div></div></div>
+          <div class="check"><div class="dot">退</div><div><b>超时 · 自动回退</b><div class="tiny muted">大厅 24h 无人抢单 → 自动回退官方派单，由社区兜底。</div></div></div>
+        </div>
+      </div>
+      <div class="card pad" style="margin-top:16px">
+        <h3 class="h3">发布须知</h3>
+        <ul class="muted tiny" style="padding-left:18px;margin:10px 0 0;line-height:2">
+          <li>请勿发布涉及金钱交易、广告或违法内容。</li>
+          <li>紧急情况请同时拨打社区服务热线。</li>
+          <li>服务完成后请及时确认并评价，积分将自动入账。</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ 06 个人中心 ============ -->
+<section class="screen" id="profile">
+  <header class="topbar">
+    <div class="brand"><span class="mark">邻</span>邻里互助 · 社区服务平台</div>
+    <nav class="nav"><a href="#home">首页</a><a href="#hall">任务大厅</a><a href="#publish">发布需求</a><a class="on" href="#profile">个人中心</a></nav>
+    <div class="userchip"><span class="badge">需求方</span><div class="avatar">张</div><span>张三</span><a class="btn sm ghost" href="#volunteer">切换志愿者</a></div>
+  </header>
+  <div class="wrap">
+    <div class="grid g2" style="grid-template-columns:1.4fr 1fr">
+      <div class="card pad" style="display:flex;gap:16px;align-items:center">
+        <div class="avatar" style="width:64px;height:64px;font-size:24px">张</div>
+        <div style="flex:1"><h2 class="h2">张三</h2><div class="tiny muted">阳光社区 · 需求方 / 志愿者（认证中）</div><div class="toolbar" style="margin-top:8px"><span class="badge">信用分 98</span><span class="badge blue">累计服务 12h</span></div></div>
+        <a class="btn ghost sm" href="#volunteer">身份切换</a>
+      </div>
+      <div class="card pad" style="display:flex;justify-content:space-between;align-items:center">
+        <div><div class="tiny muted">可用积分</div><div style="font-size:32px;font-weight:800;color:var(--primary-dark)">1,280</div><div class="tiny muted">累计获得 1,560 · 已兑换 280</div></div>
+        <a class="btn soft" href="#admin-points">积分兑换</a>
+      </div>
+    </div>
+    <div class="tabs" style="margin-top:20px"><a class="on" href="#profile">我的需求</a><a href="#profile">我的接单</a><a href="#profile">积分流水</a><a href="#profile">我的评价</a></div>
+    <div class="card">
+      <table>
+        <tr><th>工单号</th><th>需求标题</th><th>类型</th><th>状态</th><th>积分</th><th>更新时间</th><th>操作</th></tr>
+        <tr><td>WO-20261128-001</td><td>笔记本电脑清灰与系统重装</td><td>IT 维修</td><td><span class="badge">大厅待接单</span></td><td>30</td><td>11-28 10:06</td><td><a style="color:var(--primary);font-weight:700" href="#detail">查看</a></td></tr>
+        <tr><td>WO-20261120-008</td><td>代取社区快递并送上门</td><td>跑腿代办</td><td><span class="badge gray">已完成</span></td><td>10</td><td>11-20 18:30</td><td><a style="color:var(--primary);font-weight:700" href="#profile">评价</a></td></tr>
+        <tr><td>WO-20261112-003</td><td>周末陪伴独居老人聊天</td><td>助老</td><td><span class="badge red">官方派单中</span></td><td>50</td><td>11-12 09:00</td><td><a style="color:var(--primary);font-weight:700" href="#detail">查看</a></td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 志愿者工作台 ============ -->
+<section class="screen" id="volunteer">
+  <header class="topbar">
+    <div class="brand"><span class="mark">邻</span>邻里互助 · 社区服务平台</div>
+    <nav class="nav"><a href="#home">首页</a><a href="#hall">任务大厅</a><a class="on" href="#volunteer">志愿者工作台</a><a href="#profile">个人中心</a></nav>
+    <div class="userchip"><span class="badge blue">志愿者</span><div class="avatar">李</div><span>李四</span><a class="btn sm ghost" href="#profile">切换需求方</a></div>
+  </header>
+  <div class="wrap">
+    <div class="role-note" style="margin-bottom:16px">当前为志愿者工作台。完成实名认证与技能认证后，可在此接取大厅任务或接受官方派单。</div>
+    <div class="grid g4">
+      <div class="card pad"><div class="stat"><span class="num">12h</span><span class="lab">累计服务时长</span></div></div>
+      <div class="card pad"><div class="stat"><span class="num">1,280</span><span class="lab">可用积分</span></div></div>
+      <div class="card pad"><div class="stat"><span class="num">98</span><span class="lab">信用分</span></div></div>
+      <div class="card pad"><div class="stat"><span class="num">4.9</span><span class="lab">服务评分</span></div></div>
+    </div>
+    <div class="grid g2" style="grid-template-columns:1.4fr 1fr;margin-top:18px">
+      <div class="card">
+        <div class="pad" style="display:flex;justify-content:space-between;align-items:center"><h2 class="h2">可抢任务</h2><a class="tiny" href="#hall" style="color:var(--primary);font-weight:700">更多 →</a></div>
+        <table>
+          <tr><th>任务</th><th>匹配技能</th><th>距离</th><th>积分</th><th></th></tr>
+          <tr><td>笔记本电脑清灰与系统重装</td><td>IT 维修</td><td>0.8km</td><td>30</td><td><a class="btn sm" href="#detail">抢单</a></td></tr>
+          <tr><td>帮忙安装并调试家用路由器</td><td>网络</td><td>1.2km</td><td>25</td><td><a class="btn sm" href="#detail">抢单</a></td></tr>
+          <tr><td>小学六年级数学辅导</td><td>课业辅导</td><td>2.0km</td><td>40</td><td><a class="btn sm" href="#detail">抢单</a></td></tr>
+        </table>
+      </div>
+      <div class="card pad">
+        <h2 class="h2">我的服务</h2>
+        <ul class="timeline" style="margin-top:14px">
+          <li><b>陪同取药 · 待填写服务记录</b><div class="tiny muted">张爷爷 · 今天 09:30</div></li>
+          <li><b>空调滤网清洗 · 服务中</b><div class="tiny muted">赵女士 · 预计 1 小时</div></li>
+          <li><b>路由器调试 · 待评价</b><div class="tiny muted">周先生 · 11-27 完成</div></li>
+        </ul>
+        <button class="btn ghost" style="width:100%;margin-top:6px">查看全部接单</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 管理后台首页 ============ -->
+<section class="screen" id="admin-dash">
+  <div class="side">
+    <aside class="sidebar">
+      <div class="brand"><span class="mark">邻</span>互助平台 · 管理端</div>
+      <a class="on" href="#admin-dash">▦ 工作台</a>
+      <a href="#admin-orders">▤ 工单管理</a>
+      <a href="#admin-users">◉ 用户与审核</a>
+      <a href="#admin-points">◈ 积分管理</a>
+      <a href="#reports">◔ 统计报表</a>
+      <a href="#admin-dash">⚙ 系统设置</a>
+    </aside>
+    <main class="adminmain">
+      <div class="adminhead"><div><div class="crumb">管理端 / 工作台</div><h1 class="h1">下午好，王芳</h1><div class="tiny muted">阳光社区 · 社区工作人员</div></div><div class="badge amber">今日待办 12 项</div></div>
+      <div class="grid g4">
+        <div class="card pad"><div class="kpi"><div><div class="tiny muted">待审核需求</div><div style="font-size:28px;font-weight:800">8</div><div class="tiny" style="color:var(--danger)">2 项紧急</div></div><div class="icon">审</div></div></div>
+        <div class="card pad"><div class="kpi"><div><div class="tiny muted">进行中工单</div><div style="font-size:28px;font-weight:800">26</div><div class="tiny muted">大厅 14 · 派单 12</div></div><div class="icon">单</div></div></div>
+        <div class="card pad"><div class="kpi"><div><div class="tiny muted">本月完成率</div><div style="font-size:28px;font-weight:800">92%</div><div class="progress" style="margin-top:8px"><i style="width:92%"></i></div></div><div class="icon">率</div></div></div>
+        <div class="card pad"><div class="kpi"><div><div class="tiny muted">本月发放积分</div><div style="font-size:28px;font-weight:800">6,480</div><div class="tiny muted">较上月 +12%</div></div><div class="icon">分</div></div></div>
+      </div>
+      <div class="grid g2" style="grid-template-columns:1.5fr 1fr;margin-top:18px">
+        <div class="card pad">
+          <h2 class="h2">近 7 天工单趋势</h2>
+          <div class="chart">
+            <div class="bar" style="height:45%"><span>12</span></div><div class="bar" style="height:62%"><span>18</span></div><div class="bar" style="height:52%"><span>15</span></div><div class="bar" style="height:78%"><span>24</span></div><div class="bar" style="height:68%"><span>21</span></div><div class="bar" style="height:88%"><span>28</span></div><div class="bar" style="height:74%"><span>23</span></div>
+          </div>
+          <div class="dotline" style="justify-content:space-between;margin-top:8px"><span>周一</span><span>周二</span><span>周三</span><span>周四</span><span>周五</span><span>周六</span><span>周日</span></div>
+        </div>
+        <div class="card pad">
+          <h2 class="h2">分流比例</h2>
+          <div style="display:flex;gap:20px;align-items:center;margin-top:16px">
+            <div class="pie"><b>100%</b></div>
+            <div class="checklist" style="flex:1">
+              <div class="dotline"><span class="badge">任务大厅</span><span>42%</span></div>
+              <div class="dotline"><span class="badge blue">官方派单</span><span>26%</span></div>
+              <div class="dotline"><span class="badge amber">回退派单</span><span>18%</span></div>
+              <div class="dotline"><span class="badge gray">其他</span><span>14%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:18px">
+        <div class="pad" style="display:flex;justify-content:space-between;align-items:center"><h2 class="h2">最新待处理</h2><a class="tiny" href="#admin-orders" style="color:var(--primary);font-weight:700">进入工单管理 →</a></div>
+        <table>
+          <tr><th>工单号</th><th>需求标题</th><th>类型</th><th>紧急度</th><th>状态</th><th>操作</th></tr>
+          <tr><td>WO-20261202-011</td><td>独居老人夜间紧急陪护</td><td>助老</td><td><span class="badge red">紧急</span></td><td><span class="badge amber">待审核</span></td><td><a class="btn sm" href="#admin-orders">处理</a></td></tr>
+          <tr><td>WO-20261202-010</td><td>帮忙接送孩子放学</td><td>跑腿</td><td><span class="badge">普通</span></td><td><span class="badge amber">待审核</span></td><td><a class="btn sm ghost" href="#admin-orders">查看</a></td></tr>
+          <tr><td>WO-20261201-009</td><td>空调滤网清洗</td><td>家电</td><td><span class="badge">普通</span></td><td><span class="badge">大厅待接</span></td><td><a class="btn sm ghost" href="#admin-orders">查看</a></td></tr>
+        </table>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ============ 09 工单管理 ============ -->
+<section class="screen" id="admin-orders">
+  <div class="side">
+    <aside class="sidebar">
+      <div class="brand"><span class="mark">邻</span>互助平台 · 管理端</div>
+      <a href="#admin-dash">▦ 工作台</a>
+      <a class="on" href="#admin-orders">▤ 工单管理</a>
+      <a href="#admin-users">◉ 用户与审核</a>
+      <a href="#admin-points">◈ 积分管理</a>
+      <a href="#reports">◔ 统计报表</a>
+      <a href="#admin-dash">⚙ 系统设置</a>
+    </aside>
+    <main class="adminmain">
+      <div class="adminhead"><div><div class="crumb">管理端 / 工单管理</div><h1 class="h1">工单管理</h1><div class="tiny muted">审核、分流、派单、回访与批量操作</div></div><div class="toolbar"><button class="btn ghost sm">导出 CSV</button><button class="btn sm">批量派单</button></div></div>
+      <div class="card pad" style="margin-bottom:16px">
+        <div class="toolbar">
+          <select style="width:140px"><option>全部状态</option><option>待审核</option><option>大厅待接</option><option>服务中</option><option>已完成</option></select>
+          <select style="width:140px"><option>全部分流</option><option>任务大厅</option><option>官方派单</option><option>回退派单</option></select>
+          <select style="width:120px"><option>紧急程度</option><option>紧急</option><option>普通</option></select>
+          <input class="input" placeholder="工单号 / 需求标题 / 发起人" style="flex:1">
+          <button class="btn">查询</button>
+        </div>
+      </div>
+      <div class="card">
+        <table>
+          <tr><th><input type="checkbox"></th><th>工单号</th><th>需求标题</th><th>发起人</th><th>类型</th><th>分流通道</th><th>状态</th><th>操作</th></tr>
+          <tr><td><input type="checkbox"></td><td>WO-20261202-011</td><td>独居老人夜间紧急陪护</td><td>李阿姨</td><td>助老</td><td><span class="badge blue">官方派单</span></td><td><span class="badge amber">待审核</span></td><td><a class="btn sm" href="#admin-orders">审核</a></td></tr>
+          <tr><td><input type="checkbox"></td><td>WO-20261202-010</td><td>帮忙接送孩子放学</td><td>周先生</td><td>跑腿</td><td><span class="badge">任务大厅</span></td><td><span class="badge amber">待审核</span></td><td><a class="btn sm" href="#admin-orders">审核</a></td></tr>
+          <tr><td><input type="checkbox"></td><td>WO-20261201-009</td><td>空调滤网清洗</td><td>赵女士</td><td>家电</td><td><span class="badge">任务大厅</span></td><td><span class="badge">大厅待接</span></td><td><a class="btn sm ghost" href="#admin-orders">查看</a></td></tr>
+          <tr><td><input type="checkbox" checked></td><td>WO-20261201-008</td><td>笔记本电脑清灰与系统重装</td><td>李阿姨</td><td>IT 维修</td><td><span class="badge">任务大厅</span></td><td><span class="badge blue">已接单</span></td><td><a class="btn sm ghost" href="#admin-orders">查看</a></td></tr>
+          <tr><td><input type="checkbox" checked></td><td>WO-20261130-007</td><td>陪同去社区医院取药</td><td>张爷爷</td><td>助老</td><td><span class="badge blue">官方派单</span></td><td><span class="badge blue">服务中</span></td><td><a class="btn sm ghost" href="#admin-orders">查看</a></td></tr>
+          <tr><td><input type="checkbox"></td><td>WO-20261129-006</td><td>小学六年级数学辅导</td><td>王先生</td><td>课业辅导</td><td><span class="badge">任务大厅</span></td><td><span class="badge">待评价</span></td><td><a class="btn sm ghost" href="#admin-orders">查看</a></td></tr>
+        </table>
+        <div class="pad toolbar" style="justify-content:space-between"><span class="tiny muted">已选 2 项 · 共 128 条</span><div class="toolbar"><button class="btn ghost sm">上一页</button><span class="badge">1 / 22</span><button class="btn ghost sm">下一页</button></div></div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ============ 10 用户与志愿者审核 ============ -->
+<section class="screen" id="admin-users">
+  <div class="side">
+    <aside class="sidebar">
+      <div class="brand"><span class="mark">邻</span>互助平台 · 管理端</div>
+      <a href="#admin-dash">▦ 工作台</a>
+      <a href="#admin-orders">▤ 工单管理</a>
+      <a class="on" href="#admin-users">◉ 用户与审核</a>
+      <a href="#admin-points">◈ 积分管理</a>
+      <a href="#reports">◔ 统计报表</a>
+      <a href="#admin-dash">⚙ 系统设置</a>
+    </aside>
+    <main class="adminmain">
+      <div class="adminhead"><div><div class="crumb">管理端 / 用户与审核</div><h1 class="h1">用户与志愿者审核</h1><div class="tiny muted">居民账号、志愿者实名与技能资质审核</div></div><div class="badge amber">待审核 5 人</div></div>
+      <div class="grid g2" style="grid-template-columns:1.5fr 1fr">
+        <div class="card">
+          <div class="pad" style="display:flex;justify-content:space-between;align-items:center"><h2 class="h2">用户列表</h2><div class="toolbar"><input class="input" placeholder="搜索姓名 / 手机号" style="width:180px"><button class="btn sm">查询</button></div></div>
+          <table>
+            <tr><th>用户</th><th>角色</th><th>社区</th><th>认证状态</th><th>信用分</th><th>操作</th></tr>
+            <tr><td><b>张三</b><div class="tiny muted">138****1024</div></td><td><span class="badge">需求方</span></td><td>阳光社区</td><td><span class="badge amber">志愿者认证中</span></td><td>98</td><td><a class="btn sm ghost" href="#admin-users">查看</a></td></tr>
+            <tr><td><b>李四</b><div class="tiny muted">139****2048</div></td><td><span class="badge blue">志愿者</span></td><td>阳光社区</td><td><span class="badge">已认证</span></td><td>97</td><td><a class="btn sm ghost" href="#admin-users">查看</a></td></tr>
+            <tr><td><b>王五</b><div class="tiny muted">137****4096</div></td><td><span class="badge blue">志愿者</span></td><td>和平社区</td><td><span class="badge">已认证</span></td><td>95</td><td><a class="btn sm ghost" href="#admin-users">查看</a></td></tr>
+            <tr><td><b>李阿姨</b><div class="tiny muted">136****8192</div></td><td><span class="badge">需求方</span></td><td>阳光社区</td><td><span class="badge">已实名</span></td><td>96</td><td><a class="btn sm ghost" href="#admin-users">查看</a></td></tr>
+          </table>
+        </div>
+        <div class="card pad">
+          <h2 class="h2">志愿者认证审核</h2>
+          <div class="checklist" style="margin-top:14px">
+            <div class="check"><div class="dot">张</div><div style="flex:1"><b>张三 · IT 维修</b><div class="tiny muted">实名已通过 · 技能证明：计算机等级证书</div><div class="toolbar" style="margin-top:8px"><button class="btn sm">通过</button><button class="btn sm danger">驳回</button></div></div></div>
+            <div class="check"><div class="dot">陈</div><div style="flex:1"><b>陈晓 · 课业辅导</b><div class="tiny muted">实名已通过 · 技能证明：教师资格证</div><div class="toolbar" style="margin-top:8px"><button class="btn sm">通过</button><button class="btn sm danger">驳回</button></div></div></div>
+            <div class="check"><div class="dot">周</div><div style="flex:1"><b>周敏 · 家电清洁</b><div class="tiny muted">实名已通过 · 技能证明：从业经历说明</div><div class="toolbar" style="margin-top:8px"><button class="btn sm">通过</button><button class="btn sm danger">驳回</button></div></div></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ============ 11 积分管理 ============ -->
+<section class="screen" id="admin-points">
+  <div class="side">
+    <aside class="sidebar">
+      <div class="brand"><span class="mark">邻</span>互助平台 · 管理端</div>
+      <a href="#admin-dash">▦ 工作台</a>
+      <a href="#admin-orders">▤ 工单管理</a>
+      <a href="#admin-users">◉ 用户与审核</a>
+      <a class="on" href="#admin-points">◈ 积分管理</a>
+      <a href="#reports">◔ 统计报表</a>
+      <a href="#admin-dash">⚙ 系统设置</a>
+    </aside>
+    <main class="adminmain">
+      <div class="adminhead"><div><div class="crumb">管理端 / 积分管理</div><h1 class="h1">积分与时间银行</h1><div class="tiny muted">规则配置、兑换审核、积分流水</div></div><button class="btn sm">新增兑换规则</button></div>
+      <div class="grid g3">
+        <div class="card pad"><div class="stat"><span class="num">48,600</span><span class="lab">平台累计发放</span></div><div class="progress" style="margin-top:10px"><i style="width:72%"></i></div></div>
+        <div class="card pad"><div class="stat"><span class="num">6,480</span><span class="lab">本月发放</span></div><span class="badge" style="margin-top:8px">较上月 +12%</span></div>
+        <div class="card pad"><div class="stat"><span class="num">2,140</span><span class="lab">待兑换审核</span></div><span class="badge amber" style="margin-top:8px">3 笔待处理</span></div>
+      </div>
+      <div class="grid g2" style="grid-template-columns:1fr 1.3fr;margin-top:18px">
+        <div class="card pad">
+          <h2 class="h2">兑换审核</h2>
+          <div class="checklist" style="margin-top:12px">
+            <div class="check"><div class="dot">张</div><div style="flex:1"><b>张三 · 200 积分</b><div class="tiny muted">兑换：社区食堂午餐券 × 2</div><div class="toolbar" style="margin-top:8px"><button class="btn sm">通过</button><button class="btn sm danger">驳回</button></div></div></div>
+            <div class="check"><div class="dot">李</div><div style="flex:1"><b>李四 · 50 积分</b><div class="tiny muted">兑换：社区洗衣房使用券</div><div class="toolbar" style="margin-top:8px"><button class="btn sm">通过</button><button class="btn sm danger">驳回</button></div></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="pad"><h2 class="h2">积分流水</h2></div>
+          <table>
+            <tr><th>时间</th><th>用户</th><th>类型</th><th>变动</th><th>关联工单</th></tr>
+            <tr><td>12-02 10:20</td><td>张三</td><td><span class="badge">获得</span></td><td>+50</td><td>WO-20261201-008</td></tr>
+            <tr><td>12-02 09:15</td><td>李四</td><td><span class="badge gray">兑换</span></td><td>-50</td><td>—</td></tr>
+            <tr><td>12-01 18:40</td><td>王五</td><td><span class="badge">获得</span></td><td>+30</td><td>WO-20261130-007</td></tr>
+            <tr><td>12-01 16:10</td><td>张三</td><td><span class="badge gray">兑换</span></td><td>-200</td><td>—</td></tr>
+            <tr><td>11-30 20:00</td><td>李阿姨</td><td><span class="badge amber">冻结</span></td><td>50</td><td>WO-20261130-007</td></tr>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ============ 12 统计报表 ============ -->
+<section class="screen" id="reports">
+  <div class="side">
+    <aside class="sidebar">
+      <div class="brand"><span class="mark">邻</span>互助平台 · 管理端</div>
+      <a href="#admin-dash">▦ 工作台</a>
+      <a href="#admin-orders">▤ 工单管理</a>
+      <a href="#admin-users">◉ 用户与审核</a>
+      <a href="#admin-points">◈ 积分管理</a>
+      <a class="on" href="#reports">◔ 统计报表</a>
+      <a href="#admin-dash">⚙ 系统设置</a>
+    </aside>
+    <main class="adminmain">
+      <div class="adminhead"><div><div class="crumb">管理端 / 统计报表</div><h1 class="h1">统计报表</h1><div class="tiny muted">工单完成率、分流比例、志愿者活跃度与积分分布</div></div><div class="toolbar"><select style="width:120px"><option>本月</option><option>本周</option><option>本年</option></select><button class="btn sm ghost">导出报表</button></div></div>
+      <div class="grid g4">
+        <div class="card pad"><div class="stat"><span class="num">92%</span><span class="lab">工单完成率</span></div></div>
+        <div class="card pad"><div class="stat"><span class="num">26</span><span class="lab">进行中工单</span></div></div>
+        <div class="card pad"><div class="stat"><span class="num">632</span><span class="lab">认证志愿者</span></div></div>
+        <div class="card pad"><div class="stat"><span class="num">4.8</span><span class="lab">平均服务评分</span></div></div>
+      </div>
+      <div class="grid g2" style="margin-top:18px">
+        <div class="card pad">
+          <h2 class="h2">各社区工单量</h2>
+          <div class="chart" style="height:170px">
+            <div class="bar" style="height:56%"><span>28</span></div><div class="bar" style="height:78%"><span>39</span></div><div class="bar" style="height:64%"><span>32</span></div><div class="bar" style="height:92%"><span>46</span></div><div class="bar" style="height:48%"><span>24</span></div>
+          </div>
+          <div class="dotline" style="justify-content:space-between;margin-top:8px"><span>阳光</span><span>和平</span><span>滨江</span><span>幸福</span><span>东湖</span></div>
+        </div>
+        <div class="card pad">
+          <h2 class="h2">志愿者活跃度</h2>
+          <div style="display:flex;gap:24px;align-items:center;margin-top:24px">
+            <div class="pie"><b>632</b></div>
+            <div class="checklist" style="flex:1">
+              <div class="dotline"><span class="badge">高活跃 ≥20h</span><span>168 人</span></div>
+              <div class="dotline"><span class="badge blue">中活跃 5–20h</span><span>274 人</span></div>
+              <div class="dotline"><span class="badge amber">低活跃 &lt;5h</span><span>190 人</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card pad" style="margin-top:18px">
+        <h2 class="h2">月度服务时长趋势</h2>
+        <svg viewBox="0 0 900 140" style="width:100%;height:140px">
+          <polyline fill="none" stroke="#0f766e" stroke-width="4" points="20,110 150,90 280,96 410,60 540,72 670,40 800,52 880,30"></polyline>
+          <polyline fill="rgba(20,184,166,.12)" stroke="none" points="20,110 150,90 280,96 410,60 540,72 670,40 800,52 880,30 880,140 20,140"></polyline>
+          <g fill="#94a3b8" font-size="11"><text x="10" y="134">7月</text><text x="140" y="134">8月</text><text x="270" y="134">9月</text><text x="400" y="134">10月</text><text x="530" y="134">11月</text><text x="660" y="134">12月</text></g>
+        </svg>
+      </div>
+    </main>
+  </div>
+</section>
+
+<script>
+(function(){
+  var screens=[].slice.call(document.querySelectorAll('.screen'));
+  function show(){
+    var id=location.hash.replace('#','')||'home';
+    var found=false;
+    screens.forEach(function(s){
+      var on=(s.id===id);
+      s.classList.toggle('active',on);
+      if(on){found=true;}
+    });
+    if(!found){screens[0].classList.add('active');}
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show);
+  show();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+# Build
+target/
+out/
+*.war
+*.class
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# Config / secrets
+db.properties
+.env
+*.local
+
+# Logs / temp
+*.log
+logs/
+.DS_Store
+Thumbs.db
+
+# OS
+desktop.ini

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>社区互助平台 · 原型总览</title>
+<link rel="stylesheet" href="_prototype.css">
+<style>
+.pagecard{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.thumb{height:104px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px;letter-spacing:.5px}
+.t1{background:linear-gradient(135deg,#0f766e,#14b8a6)}
+.t2{background:linear-gradient(135deg,#115e59,#0d9488)}
+.t3{background:linear-gradient(135deg,#2563eb,#38bdf8)}
+.t4{background:linear-gradient(135deg,#b45309,#f59e0b)}
+.t5{background:linear-gradient(135deg,#475569,#94a3b8)}
+.pagecard .meta{padding:12px 14px}
+.pagecard .meta b{display:block;margin-bottom:3px}
+.flowline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.flowline .arrow{color:var(--primary);font-weight:800}
+.flowline .node{font-size:12px;padding:7px 10px}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.rolebox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.rolebox h3{margin:0 0 10px;font-size:15px}
+.rolebox .badge{margin-bottom:8px}
+</style>
+</head>
+<body>
+<section class="screen active" style="display:block">
+  <header class="topbar">
+    <div class="brand"><span class="mark">邻</span>社区互助平台 · 原型总览</div>
+    <nav class="nav"><a class="on" href="#overview">页面与跳转</a><a href="原型.html#home">打开原型</a></nav>
+    <div class="userchip"><span class="badge">交付物 01</span></div>
+  </header>
+  <div class="wrap">
+    <div class="hero" style="padding:32px 38px">
+      <span class="badge amber">原型设计 · 12 页</span>
+      <h1 class="h1" style="font-size:32px;margin-top:12px">社区多元互助与志愿服务匹配平台</h1>
+      <p>覆盖游客、需求方、志愿者、社区工作人员与管理员的主要界面与跳转关系。页面可直接点击进入原型。</p>
+    </div>
+
+    <h2 class="h2" style="margin:24px 0 12px">角色与主要页面</h2>
+    <div class="roles">
+      <div class="rolebox">
+        <span class="badge gray">游客</span>
+        <h3>浏览与注册</h3>
+        <div class="flowline"><span class="node">首页</span><span class="arrow">→</span><span class="node">任务大厅</span><span class="arrow">→</span><span class="node">需求详情</span><span class="arrow">→</span><span class="node">登录/注册</span></div>
+      </div>
+      <div class="rolebox">
+        <span class="badge">需求方</span>
+        <h3>发布与管理需求</h3>
+        <div class="flowline"><span class="node">个人中心</span><span class="arrow">→</span><span class="node">发布需求</span><span class="arrow">→</span><span class="node">我的需求</span><span class="arrow">→</span><span class="node">评价</span></div>
+      </div>
+      <div class="rolebox">
+        <span class="badge blue">志愿者</span>
+        <h3>接单与服务</h3>
+        <div class="flowline"><span class="node">身份切换</span><span class="arrow">→</span><span class="node">志愿者工作台</span><span class="arrow">→</span><span class="node">抢单</span><span class="arrow">→</span><span class="node">服务记录</span></div>
+      </div>
+      <div class="rolebox">
+        <span class="badge amber">工作人员 / 管理员</span>
+        <h3>审核与运营</h3>
+        <div class="flowline"><span class="node">后台首页</span><span class="arrow">→</span><span class="node">工单管理</span><span class="arrow">→</span><span class="node">用户审核</span><span class="arrow">→</span><span class="node">积分管理</span><span class="arrow">→</span><span class="node">统计报表</span></div>
+      </div>
+    </div>
+
+    <h2 class="h2" style="margin:24px 0 12px">12 个页面</h2>
+    <div class="grid g4">
+      <a class="pagecard" href="原型.html#home"><div class="thumb t1">01 · 游客首页</div><div class="meta"><b>游客 / 首页</b><span class="tiny muted">平台介绍、热门任务、流程说明</span></div></a>
+      <a class="pagecard" href="原型.html#auth"><div class="thumb t2">02 · 登录 / 注册</div><div class="meta"><b>游客 → 用户</b><span class="tiny muted">需求方 / 志愿者入口，管理端分离</span></div></a>
+      <a class="pagecard" href="原型.html#hall"><div class="thumb t1">03 · 任务大厅</div><div class="meta"><b>游客 / 志愿者</b><span class="tiny muted">筛选、任务卡片、抢单入口</span></div></a>
+      <a class="pagecard" href="原型.html#detail"><div class="thumb t1">04 · 需求详情</div><div class="meta"><b>志愿者</b><span class="tiny muted">需求描述、工单进度、抢单</span></div></a>
+      <a class="pagecard" href="原型.html#publish"><div class="thumb t4">05 · 发布需求</div><div class="meta"><b>需求方</b><span class="tiny muted">表单、分流规则提示</span></div></a>
+      <a class="pagecard" href="原型.html#profile"><div class="thumb t2">06 · 个人中心</div><div class="meta"><b>需求方 / 志愿者</b><span class="tiny muted">我的需求、积分、评价、身份切换</span></div></a>
+      <a class="pagecard" href="原型.html#volunteer"><div class="thumb t3">07 · 志愿者工作台</div><div class="meta"><b>志愿者</b><span class="tiny muted">可抢任务、我的服务、服务记录</span></div></a>
+      <a class="pagecard" href="原型.html#admin-dash"><div class="thumb t5">08 · 管理后台首页</div><div class="meta"><b>工作人员 / 管理员</b><span class="tiny muted">KPI、趋势、分流比例、待办</span></div></a>
+      <a class="pagecard" href="原型.html#admin-orders"><div class="thumb t5">09 · 工单管理</div><div class="meta"><b>工作人员</b><span class="tiny muted">审核、分流、批量派单、回访</span></div></a>
+      <a class="pagecard" href="原型.html#admin-users"><div class="thumb t5">10 · 用户与审核</div><div class="meta"><b>工作人员 / 管理员</b><span class="tiny muted">用户列表、志愿者资质审核</span></div></a>
+      <a class="pagecard" href="原型.html#admin-points"><div class="thumb t5">11 · 积分管理</div><div class="meta"><b>工作人员</b><span class="tiny muted">兑换审核、积分流水</span></div></a>
+      <a class="pagecard" href="原型.html#reports"><div class="thumb t5">12 · 统计报表</div><div class="meta"><b>工作人员 / 管理员</b><span class="tiny muted">社区工单量、活跃度、趋势</span></div></a>
+    </div>
+
+    <h2 class="h2" style="margin:24px 0 12px">关键跳转关系</h2>
+    <div class="card pad">
+      <div class="flowline"><span class="badge gray">游客</span><span class="node">首页</span><span class="arrow">→</span><span class="node">任务大厅</span><span class="arrow">→</span><span class="node">需求详情</span><span class="arrow">→</span><span class="node">登录 / 注册</span><span class="arrow">→</span><span class="badge">需求方个人中心</span></div>
+      <div class="flowline"><span class="badge">需求方</span><span class="node">个人中心</span><span class="arrow">→</span><span class="node">发布需求</span><span class="arrow">→</span><span class="node">提交审核</span><span class="arrow">→</span><span class="node">我的需求</span><span class="arrow">→</span><span class="node">确认完成 / 评价</span></div>
+      <div class="flowline"><span class="badge blue">志愿者</span><span class="node">个人中心</span><span class="arrow">→</span><span class="node">身份切换</span><span class="arrow">→</span><span class="node">志愿者工作台</span><span class="arrow">→</span><span class="node">抢单</span><span class="arrow">→</span><span class="node">服务记录</span><span class="arrow">→</span><span class="node">双向评价</span></div>
+      <div class="flowline"><span class="badge amber">工作人员</span><span class="node">后台首页</span><span class="arrow">→</span><span class="node">工单管理</span><span class="arrow">→</span><span class="node">审核 / 分流 / 派单</span><span class="arrow">→</span><span class="node">回访</span><span class="arrow">→</span><span class="node">统计报表</span></div>
+    </div>
+
+    <div class="role-note" style="margin-top:18px">本页为原型总览索引；12 张页面截图位于 `截图/` 文件夹，命名与页面编号一致。所有原型页面均为静态演示，不连接真实数据库。</div>
+  </div>
+  <footer class="footer">社区互助平台 · 原型设计交付 01 ｜ 2026-12</footer>
+</section>
+</body>
+</html>
