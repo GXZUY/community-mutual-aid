@@ -2,11 +2,13 @@ package com.community.dao;
 
 import com.community.common.DBUtil;
 import com.community.dto.OrderQuery;
+import com.community.entity.DemandOrder;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -66,6 +68,34 @@ public class DemandOrderDao {
             }
         }
         return rows;
+    }
+
+    /** 发布需求：由调用方传入连接，便于与状态流水同事务。返回自增主键。 */
+    public long insert(Connection conn, DemandOrder order) throws SQLException {
+        String sql = "INSERT INTO demand_order "
+                + "(order_no, requester_id, community_id, demand_type, sub_type, urgency, title, "
+                + "description, address, expected_time, points_reward, dispatch_channel, status) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        try (PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            ps.setString(1, order.getOrderNo());
+            ps.setLong(2, order.getRequesterId());
+            ps.setLong(3, order.getCommunityId());
+            ps.setInt(4, order.getDemandType());
+            ps.setString(5, order.getSubType());
+            ps.setInt(6, order.getUrgency());
+            ps.setString(7, order.getTitle());
+            ps.setString(8, order.getDescription());
+            ps.setString(9, order.getAddress());
+            ps.setString(10, order.getExpectedTime());
+            ps.setInt(11, order.getPointsReward());
+            ps.setInt(12, order.getDispatchChannel());
+            ps.setInt(13, order.getStatus());
+            ps.executeUpdate();
+            try (ResultSet keys = ps.getGeneratedKeys()) {
+                keys.next();
+                return keys.getLong(1);
+            }
+        }
     }
 
     private String appendFilter(OrderQuery query, List<Object> params) {
