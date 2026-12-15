@@ -70,6 +70,15 @@
         <url-pattern>/portal/home</url-pattern>
     </servlet-mapping>
 
+    <servlet>
+        <servlet-name>HallServlet</servlet-name>
+        <servlet-class>com.community.controller.portal.HallServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>HallServlet</servlet-name>
+        <url-pattern>/portal/hall</url-pattern>
+    </servlet-mapping>
+
     <session-config>
         <session-timeout>30</session-timeout>
         <cookie-config>
