@@ -1,18 +1,22 @@
 package com.community.service;
 
 import com.community.common.DBUtil;
+import com.community.common.PageResult;
 import com.community.dao.DemandOrderDao;
 import com.community.dao.OrderStatusLogDao;
 import com.community.dao.ResidentProfileDao;
 import com.community.dto.LoginUser;
 import com.community.dto.OrderCreateRequest;
+import com.community.dto.OrderQuery;
 import com.community.entity.DemandOrder;
 
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
+import java.util.Collections;
 import java.util.Date;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
@@ -78,6 +82,51 @@ public class OrderService {
         return data;
     }
 
+    /** 我的需求：只查本人发布的工单 */
+    public PageResult<Map<String, Object>> myOrders(LoginUser user, OrderQuery query) throws SQLException {
+        int page = query.getPage() < 1 ? 1 : query.getPage();
+        int pageSize = query.getPageSize() < 1 ? 10 : query.getPageSize();
+        if (pageSize > 50) {
+            pageSize = 50;
+        }
+        query.setPage(page);
+        query.setPageSize(pageSize);
+
+        long total = demandOrderDao.countMine(user.getId(), query);
+        List<Map<String, Object>> rows = total == 0
+                ? Collections.<Map<String, Object>>emptyList()
+                : demandOrderDao.findMine(user.getId(), query);
+        return PageResult.of(total, page, pageSize, rows);
+    }
+
+    /** 工单详情：需求方本人、接单志愿者、staff/admin 可看 */
+    public Map<String, Object> detail(LoginUser user, long orderId) throws SQLException {
+        if (orderId <= 0) {
+            throw new IllegalArgumentException("工单 ID 不合法");
+        }
+        Map<String, Object> order = demandOrderDao.findById(orderId);
+        if (order == null) {
+            throw new NotFoundException("工单不存在");
+        }
+        boolean related = userIdEquals(order.get("requesterId"), user.getId())
+                || userIdEquals(order.get("volunteerId"), user.getId())
+                || hasRole(user, "staff")
+                || hasRole(user, "admin");
+        if (!related) {
+            throw new ForbiddenException("无权限查看该工单");
+        }
+        order.put("logs", demandOrderDao.findLogs(orderId));
+        return order;
+    }
+
+    private boolean userIdEquals(Object id, long userId) {
+        return id instanceof Number && ((Number) id).longValue() == userId;
+    }
+
+    private boolean hasRole(LoginUser user, String role) {
+        return user != null && user.getRoleCodes() != null && user.getRoleCodes().contains(role);
+    }
+
     private int dispatchChannelOf(Integer demandType, Integer urgency) {
         if (demandType == 1 || urgency == 2) {
             return CHANNEL_OFFICIAL;
@@ -134,5 +183,23 @@ public class OrderService {
         }
         String trimmed = value.trim();
         return trimmed.isEmpty() ? null : trimmed;
+    }
+
+    /** 工单不存在，Servlet 映射为 404 */
+    public static class NotFoundException extends RuntimeException {
+        private static final long serialVersionUID = 1L;
+
+        public NotFoundException(String message) {
+            super(message);
+        }
+    }
+
+    /** 无权查看，Servlet 映射为 403 */
+    public static class ForbiddenException extends RuntimeException {
+        private static final long serialVersionUID = 1L;
+
+        public ForbiddenException(String message) {
+            super(message);
+        }
     }
 }

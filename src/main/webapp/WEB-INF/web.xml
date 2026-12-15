@@ -85,7 +85,8 @@
     </servlet>
     <servlet-mapping>
         <servlet-name>OrderServlet</servlet-name>
-        <url-pattern>/portal/orders</url-pattern>
+        <!-- /* 让 /portal/orders 和 /portal/orders/{id} 都进同一个 Servlet，后者通过 req.getPathInfo() 取 id -->
+        <url-pattern>/portal/orders/*</url-pattern>
     </servlet-mapping>
 
     <session-config>
